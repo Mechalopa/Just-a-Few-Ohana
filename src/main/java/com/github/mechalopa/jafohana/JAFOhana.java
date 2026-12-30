@@ -20,7 +20,6 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 public class JAFOhana
 {
 	public static final String MODID = "jafohana";
-
 	public static final Logger LOGGER = LogUtils.getLogger();
 
 	public JAFOhana(IEventBus modEventBus, ModContainer modContainer, Dist dist)
