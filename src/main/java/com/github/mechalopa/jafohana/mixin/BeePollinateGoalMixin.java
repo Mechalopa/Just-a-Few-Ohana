@@ -26,7 +26,7 @@ public class BeePollinateGoalMixin
 	private Predicate<BlockState> VALID_POLLINATION_BLOCKS;
 
 	@Inject(method = "<init>", at = @At("TAIL"))
-	private void jafohana_init(Bee bee, CallbackInfo info)
+	private void jafohana$init(Bee bee, CallbackInfo ci)
 	{
 		VALID_POLLINATION_BLOCKS = VALID_POLLINATION_BLOCKS.and(state -> {
 			return (state.is(ModTags.BlockTags.BEE_ATTRACTIVE_UPPER_ONLY) && state.hasProperty(DoublePlantBlock.HALF)) ? state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER : true;

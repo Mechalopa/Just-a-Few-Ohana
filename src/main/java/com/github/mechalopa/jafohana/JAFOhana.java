@@ -22,7 +22,6 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 public class JAFOhana
 {
 	public static final String MODID = "jafohana";
-
 	public static final Logger LOGGER = LogManager.getLogger();
 
 	@SuppressWarnings("removal")
