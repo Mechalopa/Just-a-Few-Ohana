@@ -19,14 +19,14 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class BoneMealItemMixin
 {
 	@Inject(method = "Lnet/minecraft/world/item/BoneMealItem;addGrowthParticles(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;I)V", at = @At("HEAD"), cancellable = true)
-	private static void jafohana_addGrowthParticles(LevelAccessor level, BlockPos pos, int count, CallbackInfo info)
+	private static void jafohana$addGrowthParticles(LevelAccessor level, BlockPos pos, int count, CallbackInfo ci)
 	{
 		BlockState blockstate = level.getBlockState(pos);
 
 		if (!(blockstate.getBlock() instanceof BonemealableBlock) && ModUtils.mutable(blockstate))
 		{
 			ParticleUtils.spawnParticleInBlock(level, pos, count, ParticleTypes.HAPPY_VILLAGER);
-			info.cancel();
+			ci.cancel();
 		}
 	}
 }

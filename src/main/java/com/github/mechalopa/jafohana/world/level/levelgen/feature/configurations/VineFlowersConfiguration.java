@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 public class VineFlowersConfiguration implements FeatureConfiguration
 {
 	public static final Codec<VineFlowersConfiguration> CODEC = RecordCodecBuilder.create(p -> p.group(
-            BlockPredicate.CODEC.fieldOf("allowed_placement").forGetter(p1 -> p1.allowedPlacement),
+			BlockPredicate.CODEC.fieldOf("allowed_placement").forGetter(p1 -> p1.allowedPlacement),
 			IntProvider.NON_NEGATIVE_CODEC.fieldOf("height").forGetter(p1 -> p1.height),
 			BuiltInRegistries.BLOCK.byNameCodec().fieldOf("place_block").flatXmap(VineFlowersConfiguration::apply, DataResult::success).orElse((VineFlowerBlock)ModBlocks.JADE_VINE.get()).forGetter(p1 -> p1.placeBlock)
 			).apply(p, VineFlowersConfiguration::new));
